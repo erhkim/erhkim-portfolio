@@ -182,19 +182,19 @@
     @apply text-xs font-normal;
   }
 
-  .prose :is(th, td):first-child {
+  .home :is(th, td):first-child {
     @apply w-20;
   }
 
-  .prose :is(th, td):last-child {
+  .home :is(th, td):last-child {
     @apply text-right max-sm:hidden;
   }
 
-  .prose td a {
+  .home td a {
     @apply no-underline hover:underline;
   }
 
-  .prose td a::after {
+  .home td a::after {
     content: " ↗";
     @apply text-primary;
   }

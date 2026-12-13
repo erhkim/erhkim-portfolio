@@ -1,10 +1,14 @@
 ---
+import { NotesTable } from "@/components/NotesTable"
+import { getNotes } from "@/lib/notes"
 import Layout from "@/layouts/main.astro"
 import { Content } from "@/content/home.mdx"
+
+const recent = (await getNotes()).slice(0, 3)
 ---
 
 <Layout>
-  <div class="prose max-w-none">
+  <div class="home prose max-w-none">
     <Content />
     <script is:inline>
       {
@@ -13,12 +17,21 @@ import { Content } from "@/content/home.mdx"
         if (greeting) {
           greeting.textContent =
             hour < 5 || hour >= 18
-              ? "Good evening"
+              ? "good evening"
               : hour < 12
-                ? "Good morning"
-                : "Good afternoon"
+                ? "good morning"
+                : "good afternoon"
         }
       }
     </script>
   </div>
+  {recent.length > 0 && (
+    <section class="mt-section">
+      <h2 class="mb-4 font-semibold">recent notes</h2>
+      <NotesTable notes={recent} label="recent notes" />
+      <a href="/notes/" class="mt-4 inline-block text-sm hover:underline">
+        all notes →
+      </a>
+    </section>
+  )}
 </Layout>

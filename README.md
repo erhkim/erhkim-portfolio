@@ -15,6 +15,14 @@ pnpm dev
 
 Site metadata lives in [src/config.ts](src/config.ts). The [base layout](src/layouts/main.astro) handles page titles, social metadata, keyboard navigation, and the initial color theme.
 
+## Writing notes
+
+Create a Markdown or MDX file in `src/content/notes/`. For example, `my-note.mdx` becomes `/notes/my-note/`. Only the title and date are required. Use a date like `2026-12-13` and start the body with prose or a level-two heading. The layout supplies the title.
+
+Run `pnpm dev` to preview your notes at `/notes/`. Every note is published on the next deployment. Dates control ordering only.
+
+The homepage shows up to three recent notes and links to the full archive. With no published notes, the production homepage hides the section.
+
 ## Optional coding agent setup
 
 After cloning, run `pnpm skills:install` to restore the project skills into `.agents/skills/`. The command downloads the revisions recorded in [skills-lock.json](skills-lock.json) for shadcn, UI SDK, React best practices, Cloudflare, frameworks on Cloudflare, Workers best practices, and the Cloudflare CLI. Run it again after pulling lockfile changes.

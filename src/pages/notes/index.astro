@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/main.astro"
+import { NotesTable } from "@/components/NotesTable"
+import { getNotes, type Note } from "@/lib/notes"
+
+const notes = await getNotes()
+const years = new Map<number, Note[]>()
+for (const note of notes) {
+  const year = note.data.date.getUTCFullYear()
+  if (!years.has(year)) years.set(year, [])
+  years.get(year)?.push(note)
+}
+---
+
+<Layout
+  title="Notes"
+  description="Notes."
+>
+  <h1 class="text-2xl font-semibold tracking-tight">notes</h1>
+  {notes.length === 0 && <p class="mt-4">no notes published yet.</p>}
+  {Array.from(years, ([year, entries]) => (
+    <section class="mt-section">
+      <h2 class="mb-4 font-semibold">{year}</h2>
+      <NotesTable notes={entries} label={`notes from ${year}`} />
+    </section>
+  ))}
+</Layout>
