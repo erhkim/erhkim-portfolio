@@ -35,7 +35,6 @@ pnpm-debug.log*
 /.claude/
 /.codex/*
 !/.codex/config.toml
-/todo.md
 
 !.env.example
 .cloudflare/
