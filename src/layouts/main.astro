@@ -51,12 +51,26 @@ const canonical = new URL(Astro.url.pathname, site.url)
     <a href="#main" class="sr-only focus:not-sr-only focus:underline">
       Skip to content
     </a>
-    <header class="flex items-center justify-between py-4">
-      <a href="/">{site.title}</a>
-      <ThemeToggle client:load />
+    <header class="flex items-center justify-between border-b py-5">
+      <a href="/" class="flex items-center gap-2 font-semibold">
+        <img src="/favicon.svg" width="18" height="18" alt="" />
+        {site.title}
+      </a>
+      <div class="flex items-center gap-4 text-sm">
+        <a href={site.github} class="hover:underline">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <ThemeToggle client:load />
+      </div>
     </header>
     <main id="main" tabindex="-1" class="flex-1 py-section">
       <slot />
     </main>
+    <footer class="flex justify-between border-t py-6 text-xs">
+      <span>© {new Date().getFullYear()} Eric</span>
+      <a href={site.github + "/erhkim-portfolio"} class="hover:underline">
+        View source <span aria-hidden="true">↗</span>
+      </a>
+    </footer>
   </body>
 </html>

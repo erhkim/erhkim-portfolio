@@ -1,7 +1,21 @@
 packages: []
 
 allowBuilds:
-  workerd: true
   esbuild: true
   sharp: true
   msw: false
+
+permissions:
+  '@ui-sdk/core':
+    skills: true
+
+  workerd:
+    build: true
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills
+    - .cursor/skills
+    - .gemini/skills
+    - .github/skills

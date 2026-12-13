@@ -10,6 +10,7 @@ export default defineConfig([
     "dist",
     ".astro",
     ".wrangler",
+    ".cloudflare",
     "cloudflare-template",
     "example-style-site-that-i-like",
   ]),

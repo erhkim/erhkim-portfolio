@@ -18,6 +18,17 @@ try {
   ])
   await page.goto(url, { waitUntil: "networkidle0" })
   assert.ok(await page.$("html.dark"), "Expected system dark theme")
+  assert.ok(
+    await page.evaluate(() => {
+      const heading = document.querySelector("main h1")
+      return (
+        heading &&
+        getComputedStyle(heading).color ===
+          getComputedStyle(document.body).color
+      )
+    }),
+    "Dark mode headings should use the site foreground color"
+  )
   await page.keyboard.press("Tab")
   await page.keyboard.press("Enter")
   await page.waitForSelector("main:focus", { timeout: 3000 })

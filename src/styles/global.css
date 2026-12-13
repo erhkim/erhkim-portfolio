@@ -5,6 +5,8 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist-mono";
 
+@plugin "@tailwindcss/typography";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
@@ -141,4 +143,59 @@
   html {
     @apply font-mono;
     }
+}
+@layer utilities {
+  .prose {
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--foreground);
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-links: var(--foreground);
+    --tw-prose-code: var(--foreground);
+    --tw-prose-quotes: var(--foreground);
+    --tw-prose-bullets: var(--muted-foreground);
+    --tw-prose-hr: var(--border);
+    --tw-prose-th-borders: var(--foreground);
+    --tw-prose-td-borders: var(--border);
+  }
+
+  .prose h1 {
+    @apply mb-4 text-2xl font-semibold tracking-tight;
+  }
+
+  .prose p {
+    @apply max-w-content text-pretty leading-relaxed;
+  }
+
+  .prose h2 {
+    @apply mt-section mb-4 text-base font-semibold;
+  }
+
+  .prose table {
+    @apply mt-0 text-sm;
+  }
+
+  .prose :is(th, td) {
+    @apply py-3 align-middle;
+  }
+
+  .prose th {
+    @apply text-xs font-normal;
+  }
+
+  .prose :is(th, td):first-child {
+    @apply w-20;
+  }
+
+  .prose :is(th, td):last-child {
+    @apply text-right max-sm:hidden;
+  }
+
+  .prose td a {
+    @apply no-underline hover:underline;
+  }
+
+  .prose td a::after {
+    content: " ↗";
+    @apply text-primary;
+  }
 }

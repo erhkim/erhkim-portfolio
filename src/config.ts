@@ -1,8 +1,8 @@
 export const site = {
   url: "https://erhkim.com",
   title: "erhkim",
-  description: "Personal portfolio and selected projects by erhkim.",
+  description:
+    "Eric’s selected projects, including Storefront Detective and tools for tracking freight disruptions.",
   language: "en",
-  navigation: [{ label: "Home", href: "/" }],
-  social: [],
+  github: "https://github.com/erhkim",
 } as const

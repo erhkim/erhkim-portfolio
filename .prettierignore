@@ -8,3 +8,4 @@ yarn.lock
 .wrangler/
 cloudflare-template/
 example-style-site-that-i-like/
+.cloudflare/
