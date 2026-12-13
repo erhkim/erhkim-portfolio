@@ -15,6 +15,7 @@
     "deploy": "astro build && wrangler deploy",
     "astro": "astro",
     "lint": "eslint .",
+    "skills:install": "pnpm dlx skills@1.10.1 install --frozen-lockfile",
     "check:quality": "astro build && node scripts/quality.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,astro}\"",
     "typecheck": "astro check"

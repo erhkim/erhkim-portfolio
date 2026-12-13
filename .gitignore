@@ -33,6 +33,6 @@ pnpm-debug.log*
 # Local assistant setup and planning
 /.agents/
 /.claude/
-/.codex/
-/skills-lock.json
+/.codex/*
+!/.codex/config.toml
 /todo.md

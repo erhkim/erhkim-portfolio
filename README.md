@@ -15,6 +15,12 @@ pnpm dev
 
 Site metadata lives in [src/config.ts](src/config.ts). The [base layout](src/layouts/main.astro) handles page titles, social metadata, keyboard navigation, and the initial color theme.
 
+## Optional coding agent setup
+
+After cloning, run `pnpm skills:install` to restore the project skills into `.agents/skills/`. The command downloads the revisions recorded in [skills-lock.json](skills-lock.json) for shadcn, UI SDK, React best practices, Cloudflare, frameworks on Cloudflare, Workers best practices, and Wrangler. Run it again after pulling lockfile changes.
+
+[.codex/config.toml](.codex/config.toml) configures the Astro documentation MCP server for Codex. Review the configuration and skills before trusting the project. Neither is required to build or run the site.
+
 ## Checks and previews
 
 | Command | What it does |
