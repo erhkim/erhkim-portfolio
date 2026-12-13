@@ -135,7 +135,7 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-base font-normal text-foreground;
     }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -158,16 +158,45 @@
     --tw-prose-td-borders: var(--border);
   }
 
+  :is(main, .prose) :is(h1, h2, h3, h4) {
+    @apply font-semibold;
+  }
+
+  :is(main, .prose) h1 {
+    @apply text-2xl tracking-tight;
+  }
+
+  :is(main, .prose) h2 {
+    @apply mb-4 text-xl;
+  }
+
+  :is(main, .prose) h3 {
+    @apply text-lg;
+  }
+
+  :is(main, .prose) h4,
+  .prose {
+    @apply text-base;
+  }
+
   .prose h1 {
-    @apply mb-4 text-2xl font-semibold tracking-tight;
+    @apply mb-4;
+  }
+
+  .prose h2:not(:first-child) {
+    @apply mt-section;
   }
 
   .prose p {
     @apply max-w-content text-pretty leading-relaxed;
   }
 
-  .prose h2 {
-    @apply mt-section mb-4 text-base font-semibold;
+  .note-meta {
+    @apply text-sm;
+  }
+
+  :is(main, .prose) :is(figcaption, caption) {
+    @apply text-xs;
   }
 
   .prose table {

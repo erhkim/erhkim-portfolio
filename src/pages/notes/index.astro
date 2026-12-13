@@ -16,11 +16,11 @@ for (const note of notes) {
   title="Notes"
   description="Notes."
 >
-  <h1 class="text-2xl font-semibold tracking-tight">notes</h1>
+  <h1>notes</h1>
   {notes.length === 0 && <p class="mt-4">no notes published yet.</p>}
   {Array.from(years, ([year, entries]) => (
     <section class="mt-section">
-      <h2 class="mb-4 font-semibold">{year}</h2>
+      <h2>{year}</h2>
       <NotesTable notes={entries} label={`notes from ${year}`} />
     </section>
   ))}
