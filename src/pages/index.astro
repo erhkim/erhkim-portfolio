@@ -6,5 +6,19 @@ import { Content } from "@/content/home.mdx"
 <Layout>
   <div class="prose max-w-none">
     <Content />
+    <script is:inline>
+      {
+        const hour = new Date().getHours()
+        const greeting = document.getElementById("greeting")
+        if (greeting) {
+          greeting.textContent =
+            hour < 5 || hour >= 18
+              ? "Good evening"
+              : hour < 12
+                ? "Good morning"
+                : "Good afternoon"
+        }
+      }
+    </script>
   </div>
 </Layout>
