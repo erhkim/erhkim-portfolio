@@ -27,7 +27,7 @@ const recent = (await getNotes()).slice(0, 3)
   </div>
   {recent.length > 0 && (
     <section class="mt-section">
-      <h2>recent notes</h2>
+      <h2>some notes</h2>
       <NotesTable notes={recent} label="recent notes" />
       <a href="/notes/" class="mt-4 inline-block text-sm hover:underline">
         all notes →
