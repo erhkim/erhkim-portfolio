@@ -1,6 +1,6 @@
 export const site = {
   url: "https://erhkim.com",
-  title: "erhkim",
+  title: "_erhkim",
   description:
     "Eric Kim's portfolio.",
   language: "en",

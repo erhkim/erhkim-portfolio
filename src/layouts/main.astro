@@ -58,19 +58,13 @@ const canonical = new URL(Astro.url.pathname, site.url)
       </a>
       <div class="flex items-center gap-2 text-xs sm:gap-4 sm:text-sm">
         <a href={site.github} class="hover:underline">
-          github{" "}
-          <span aria-hidden="true" class="max-[375px]:hidden">
-            ↗
-          </span>
+          /github{" "}
         </a>
         <a href={site.linkedin} class="hover:underline">
-          linkedin{" "}
-          <span aria-hidden="true" class="max-[375px]:hidden">
-            ↗
-          </span>
+          /linkedin{" "}
         </a>
         <a href="/notes/" class="hover:underline">
-          notes
+          /notes
         </a>
         <ThemeToggle client:load />
       </div>
