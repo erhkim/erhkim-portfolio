@@ -31,7 +31,7 @@ const recent = (await getNotes()).slice(0, 3)
         const greeting = document.getElementById("greeting")
         if (greeting) {
           greeting.textContent =
-            hour < 5 || hour >= 18
+            hour < 5 || hour >= 17
               ? "good evening"
               : hour < 12
                 ? "good morning"
