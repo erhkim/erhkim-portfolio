@@ -222,6 +222,10 @@
     @apply text-xs font-normal;
   }
 
+  .home th {
+    @apply text-sm font-medium;
+  }
+
   .home :is(th, td):first-child {
     @apply w-20;
   }
@@ -231,6 +235,6 @@
   }
 
   .home td a {
-    @apply font-sans text-base no-underline hover:underline;
+    @apply font-sans text-base font-normal no-underline hover:underline;
   }
 }
