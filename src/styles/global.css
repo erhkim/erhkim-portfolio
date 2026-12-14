@@ -210,31 +210,15 @@
     @apply text-xs;
   }
 
-  .prose table {
+  .prose table:where(:not(.not-prose)) {
     @apply mt-0 text-sm;
   }
 
-  .prose :is(th, td) {
+  .prose :is(th, td):where(:not(.not-prose *)) {
     @apply py-3 align-middle;
   }
 
-  .prose th {
+  .prose th:where(:not(.not-prose *)) {
     @apply text-xs font-normal;
-  }
-
-  .home th {
-    @apply text-sm font-medium;
-  }
-
-  .home :is(th, td):first-child {
-    @apply w-20;
-  }
-
-  .home :is(th, td):last-child {
-    @apply text-right max-sm:hidden;
-  }
-
-  .home td a {
-    @apply font-sans text-base font-normal no-underline hover:underline;
   }
 }

@@ -1,4 +1,10 @@
 ---
+import {
+  ListingTable,
+  ListingHead,
+  ListingCell,
+} from "@/components/ListingTable"
+import { TableBody, TableHeader, TableRow } from "@/components/ui/table"
 import { NotesTable } from "@/components/NotesTable"
 import { getNotes } from "@/lib/notes"
 import Layout from "@/layouts/main.astro"
@@ -8,8 +14,17 @@ const recent = (await getNotes()).slice(0, 3)
 ---
 
 <Layout>
-  <div class="home prose max-w-none">
-    <Content />
+  <div class="prose max-w-none">
+    <Content
+      components={{
+        table: ListingTable,
+        thead: TableHeader,
+        tbody: TableBody,
+        tr: TableRow,
+        th: ListingHead,
+        td: ListingCell,
+      }}
+    />
     <script is:inline>
       {
         const hour = new Date().getHours()
