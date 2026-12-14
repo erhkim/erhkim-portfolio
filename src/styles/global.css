@@ -233,9 +233,4 @@
   .home td a {
     @apply font-sans text-base no-underline hover:underline;
   }
-
-  .home td a::after {
-    content: " ↗";
-    @apply text-primary;
-  }
 }
