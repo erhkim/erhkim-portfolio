@@ -4,6 +4,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
 
 @plugin "@tailwindcss/typography";
 
@@ -17,6 +19,7 @@
 }
 
 @theme inline {
+    --font-sans: "Atkinson Hyperlegible Next Variable", sans-serif;
     --font-heading: var(--font-mono);
     --font-mono: 'Geist Mono Variable', monospace;
     --color-sidebar-ring: var(--sidebar-ring);
@@ -159,7 +162,7 @@
   }
 
   :is(main, .prose) :is(h1, h2, h3, h4) {
-    @apply font-semibold;
+    @apply font-heading font-semibold;
   }
 
   :is(main, .prose) h1 {
@@ -187,8 +190,16 @@
     @apply mt-section;
   }
 
+  .prose :is(p, li, blockquote):not(.note-meta, .font-mono, .not-prose, .not-prose *) {
+    @apply font-sans text-[1.0625rem] leading-[1.65];
+  }
+
+  .prose :is(code, pre, kbd, samp) {
+    @apply font-mono;
+  }
+
   .prose p {
-    @apply max-w-content text-pretty leading-relaxed;
+    @apply max-w-content text-pretty;
   }
 
   .note-meta {
@@ -220,7 +231,7 @@
   }
 
   .home td a {
-    @apply no-underline hover:underline;
+    @apply font-sans text-base no-underline hover:underline;
   }
 
   .home td a::after {

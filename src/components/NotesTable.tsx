@@ -34,7 +34,10 @@ export function NotesTable({ notes, label }: { notes: Note[]; label: string }) {
               </time>
             </TableCell>
             <TableCell className="wrap-anywhere whitespace-normal">
-              <a href={`/notes/${id}/`} className="hover:underline">
+              <a
+                href={`/notes/${id}/`}
+                className="font-sans text-base hover:underline"
+              >
                 {data.title}
               </a>
             </TableCell>
