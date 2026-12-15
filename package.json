@@ -16,7 +16,7 @@
     "check": "pnpm run build:ci && cf deploy dist --dry-run",
     "deploy": "pnpm run build && cf deploy dist",
     "astro": "astro",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/run-checks.mjs",
     "skills:install": "pnpm dlx skills@1.10.1 install --frozen-lockfile",
     "check:quality": "astro build && node scripts/quality.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,astro}\"",
