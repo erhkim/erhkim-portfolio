@@ -49,7 +49,7 @@ const canonical = new URL(Astro.url.pathname, site.url)
   </head>
   <body class="mx-auto flex min-h-svh max-w-page flex-col px-4">
     <a href="#main" class="sr-only focus:not-sr-only focus:underline">
-      skip to content
+      Skip to content
     </a>
     <header class="flex items-center justify-between border-b py-5">
       <a href="/" class="flex items-center gap-2 font-semibold">
@@ -73,9 +73,9 @@ const canonical = new URL(Astro.url.pathname, site.url)
       <slot />
     </main>
     <footer class="flex justify-between border-t py-6 text-xs">
-      <span>© {new Date().getFullYear()} eric</span>
+      <span>© {new Date().getFullYear()} Eric</span>
       <a href={site.github + "/erhkim-portfolio"} class="hover:underline">
-        view source <span aria-hidden="true">↗</span>
+        View source <span aria-hidden="true">↗</span>
       </a>
     </footer>
   </body>

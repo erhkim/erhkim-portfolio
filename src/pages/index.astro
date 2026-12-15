@@ -32,20 +32,20 @@ const recent = (await getNotes()).slice(0, 3)
         if (greeting) {
           greeting.textContent =
             hour < 5 || hour >= 17
-              ? "good evening"
+              ? "Good evening"
               : hour < 12
-                ? "good morning"
-                : "good afternoon"
+                ? "Good morning"
+                : "Good afternoon"
         }
       }
     </script>
   </div>
   {recent.length > 0 && (
     <section class="mt-section">
-      <h2>some notes</h2>
+      <h2>Notes</h2>
       <NotesTable notes={recent} label="recent notes" />
       <a href="/notes/" class="mt-4 inline-block text-sm hover:underline">
-        all notes →
+        All Notes →
       </a>
     </section>
   )}
