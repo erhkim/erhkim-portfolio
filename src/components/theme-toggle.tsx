@@ -1,14 +1,11 @@
 import { Moon, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { persistTheme } from "@/lib/theme"
 
 export function ThemeToggle() {
   function toggleTheme() {
     const dark = document.documentElement.classList.toggle("dark")
-    try {
-      localStorage.setItem("theme", dark ? "dark" : "light")
-    } catch {
-      // The current page can still switch themes when storage is disabled.
-    }
+    persistTheme(dark ? "dark" : "light")
   }
 
   return (

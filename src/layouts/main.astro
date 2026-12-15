@@ -2,6 +2,7 @@
 import "@/styles/global.css"
 import { site } from "@/config"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { themeBootScript } from "@/lib/theme"
 
 interface Props {
   title?: string
@@ -19,18 +20,7 @@ const canonical = new URL(Astro.url.pathname, site.url)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>
-      let theme
-      try {
-        theme = localStorage.getItem("theme")
-      } catch {}
-      document.documentElement.classList.toggle(
-        "dark",
-        theme === "dark" ||
-          (theme !== "light" &&
-            matchMedia("(prefers-color-scheme: dark)").matches)
-      )
-    </script>
+    <script is:inline set:html={themeBootScript}></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
